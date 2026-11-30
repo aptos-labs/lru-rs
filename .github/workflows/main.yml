@@ -22,30 +22,25 @@ jobs:
           - 1.70.0  # MSRV
 
     steps:
-      - uses: actions/checkout@v2
-
-      - uses: actions-rs/toolchain@v1
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
         with:
-          profile: minimal
+          persist-credentials: false
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
           toolchain: ${{ matrix.rust }}
-          override: true
           components: rustfmt, clippy
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: build
+      - name: Build
+        run: cargo build
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: test
+      - name: Test
+        run: cargo test
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: fmt
-          args: --all -- --check
+      - name: Check formatting
+        run: cargo fmt --all -- --check
 
-      - uses: actions-rs/cargo@v1
-        with:
-          command: clippy
-          # clippy::needless_lifetimes suggest unsound code in this crate
-          args: -- -D warnings -A clippy::needless_lifetimes
+      - name: Clippy
+        # clippy::needless_lifetimes suggest unsound code in this crate
+        run: cargo clippy -- -D warnings -A clippy::needless_lifetimes
