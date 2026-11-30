@@ -7,6 +7,9 @@ on:
 name: CI
 
 # Adapted from recipe: https://github.com/actions-rs/meta/blob/master/recipes/matrix.md#workflow.
+permissions:
+  contents: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest
